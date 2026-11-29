@@ -1,0 +1,6 @@
+venv/
+.env
+data/
+Data/
+faiss_index/
+__pycache__/
