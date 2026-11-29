@@ -1,3 +1,4 @@
+import os
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from ingest import load_store
@@ -27,7 +28,10 @@ def answer(question: str, k: int = 4):
     resp = llm.invoke(PROMPT.format(context=context, question=question))
 
     sources = [
-        {"file": d.metadata.get("source"), "page": d.metadata.get("page")}
+        {
+            "file": os.path.basename(d.metadata.get("source", "")),
+            "page": d.metadata.get("page", 0) + 1,
+        }
         for d in docs
     ]
     return resp.content, sources
