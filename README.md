@@ -13,7 +13,7 @@ flowchart LR
     D --> E[(FAISS index)]
     F[User question] --> G[Embed question]
     G --> E
-    E --> H[Top 4 chunks]
+    E --> H[Top 6 chunks]
     H --> I[LLM prompt<br/>answer only from context]
     I --> J[Answer + sources]
 ```
@@ -23,7 +23,7 @@ Python, FastAPI, Streamlit, LangChain, FAISS, Sentence-Transformers, Groq (LLM)
 
 ## Features
 - PDF ingestion with chunking (800 characters, 100 overlap)
-- Semantic search over a local FAISS vector store
+- Semantic search over a local FAISS vector store, retrieving the top 6 chunks per question
 - Answers grounded in retrieved context, with file and page sources
 - Replies "I don't know" when the answer is not in the documents
 - REST API with automatic docs at `/docs`
@@ -36,9 +36,7 @@ Tested on a 6-page sample HR policy document with 16 questions, including one ou
 - **Fix:** increased the number of retrieved chunks from 4 to 6.
 - **After the fix:** 16/16 (100%).
 
-The test uses keyword matching on a small, single-document set, so treat it as a sanity check, not a benchmark. Run `python evaluate.py` to reproduce..
-
-**Result: 15/16 correct (94%)** using keyword matching on the answers. Run `python evaluate.py` to reproduce.
+The test uses keyword matching on a small, single-document set, so treat it as a sanity check, not a benchmark. Run `python evaluate.py` to reproduce.
 
 ## Setup
 1. Create and activate a virtual environment: `python -m venv venv`
