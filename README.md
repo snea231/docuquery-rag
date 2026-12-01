@@ -32,6 +32,12 @@ Python, FastAPI, Streamlit, LangChain, FAISS, Sentence-Transformers, Groq (LLM)
 ## Evaluation
 Tested on a 6-page sample HR policy document with 16 questions, including one out-of-scope question that the assistant correctly declined to answer.
 
+- **First run:** 15/16 (94%). The one failure was a retrieval miss on a question about earned-leave carry-forward. The assistant answered "I don't know" instead of guessing.
+- **Fix:** increased the number of retrieved chunks from 4 to 6.
+- **After the fix:** 16/16 (100%).
+
+The test uses keyword matching on a small, single-document set, so treat it as a sanity check, not a benchmark. Run `python evaluate.py` to reproduce..
+
 **Result: 15/16 correct (94%)** using keyword matching on the answers. Run `python evaluate.py` to reproduce.
 
 ## Setup

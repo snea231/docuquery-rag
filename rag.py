@@ -18,7 +18,7 @@ Question: {question}
 Answer:"""
 
 
-def answer(question: str, k: int = 4):
+def answer(question: str, k: int = 6):
     store = load_store()
     if store is None:
         return "No documents uploaded yet.", []
